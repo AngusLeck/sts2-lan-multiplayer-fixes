@@ -36,11 +36,11 @@ internal class PlayerNameLineEdit : NMegaLineEdit
 
 	public bool IsEmpty => string.IsNullOrEmpty(Text);
 
-	[GeneratedRegex("[\\x00-\\x1F\\x7F<>:\"/\\\\|?*\\x0B\\x0C\\x0D&;`#$%^+={}]")]
-	[GeneratedCode("System.Text.RegularExpressions.Generator", "9.0.15.404")]
+	private static readonly Regex InvalidCharsRegexInstance = new Regex("[\\x00-\\x1F\\x7F<>:\"/\\\\|?*\\x0B\\x0C\\x0D&;`#$%^+={}]", RegexOptions.Compiled);
+
 	private static Regex InvalidCharsRegex()
 	{
-		return _003CRegexGenerator_g_003EFB74ABF34D43A480D982A1FE0F0E46789689FA08E43A8DBD574DC1BB80E358413__InvalidCharsRegex_0.Instance;
+		return InvalidCharsRegexInstance;
 	}
 
 	public override void _Ready()
