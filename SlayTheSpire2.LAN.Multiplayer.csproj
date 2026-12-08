@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SlayTheSpire2.LAN.Multiplayer</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net9.0</TargetFramework>
+    <GameDir>$(HOME)/Library/Application Support/Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_arm64</GameDir>
+    <Nullable>annotations</Nullable>
+    <Version>1.11.1</Version>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="GodotSharp">
+      <Private>false</Private><HintPath>$(GameDir)/GodotSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="sts2">
+      <Private>false</Private><HintPath>$(GameDir)/sts2.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <Private>false</Private><HintPath>$(GameDir)/0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Steamworks.NET">
+      <Private>false</Private><HintPath>$(GameDir)/Steamworks.NET.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
