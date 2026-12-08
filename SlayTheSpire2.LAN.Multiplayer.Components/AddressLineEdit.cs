@@ -5,6 +5,7 @@ using System.Net;
 using Godot;
 using Godot.Bridge;
 using Godot.NativeInterop;
+using SlayTheSpire2.LAN.Multiplayer.Helpers;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 
 namespace SlayTheSpire2.LAN.Multiplayer.Components;
@@ -43,42 +44,11 @@ internal class AddressLineEdit : NMegaLineEdit
 
 	public AddressInfo GetAddressInfo()
 	{
-		AddressInfo result = default;
-		string text = Text;
-		if (text == "localhost")
+		if (!NetAddressHelper.TryParse(Text, out NetAddressHelper.ParsedAddress parsedAddress))
 		{
-			text = "http://" + text;
+			return default;
 		}
-		bool flag = Uri.TryCreate(text, UriKind.Absolute, out Uri result2);
-		if (flag)
-		{
-			string scheme = result2.Scheme;
-			bool flag2 = ((scheme == "http" || scheme == "https") ? true : false);
-			flag = flag2;
-		}
-		if (flag)
-		{
-			result.IsValid = true;
-			result.Address = result2.Host;
-			if ((object)result2 != null && result2.Port > -1 && !result2.IsDefaultPort)
-			{
-				result.Port = (ushort)result2.Port;
-			}
-			return result;
-		}
-		IPEndPoint result3;
-		if (IPAddress.TryParse(Text, out IPAddress _))
-		{
-			result.IsValid = true;
-			result.Address = Text;
-		}
-		else if (IPEndPoint.TryParse(Text, out result3))
-		{
-			result.IsValid = true;
-			result.Address = result3.Address.ToString();
-			result.Port = (ushort)result3.Port;
-		}
-		return result;
+		return new AddressInfo(isValid: true, parsedAddress.Host, parsedAddress.Port);
 	}
 
 	private void OnTextChanged(string newText)

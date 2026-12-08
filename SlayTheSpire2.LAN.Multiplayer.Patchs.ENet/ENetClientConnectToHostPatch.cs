@@ -44,11 +44,11 @@ internal class ENetClientConnectToHostPatch
 				logger.Error($"Couldn't open a socket to connect with: {error}");
 				return new NetErrorInfo(NetError.UnknownNetworkError, selfInitiated: false);
 			}
-			logger.Info($"Connecting to {ip}:{port} as net ID {netId}; this device is at {LanDiscoveryService.DescribeLocalAddresses()}");
+			logger.Info($"Connecting to {NetAddressHelper.FormatEndPoint(ip, port)} as net ID {netId}; this device is at {LanDiscoveryService.DescribeLocalAddresses()}");
 			ENetPacketPeer peer = connection.ConnectToHost(ip, port);
 			if (peer == null)
 			{
-				logger.Error($"Couldn't start a connection to {ip}:{port}");
+				logger.Error($"Couldn't start a connection to {NetAddressHelper.FormatEndPoint(ip, port)}");
 				return new NetErrorInfo(NetError.UnknownNetworkError, selfInitiated: false);
 			}
 			Traverse.Create(eNetClient).Field("_peer").SetValue(peer);
@@ -67,16 +67,16 @@ internal class ENetClientConnectToHostPatch
 				if (timeoutTimer > 10000)
 				{
 					peer.Reset();
-					logger.Error($"Connection to {ip}:{port} timed out: nothing answered within 10 seconds");
+					logger.Error($"Connection to {NetAddressHelper.FormatEndPoint(ip, port)} timed out: nothing answered within 10 seconds");
 					return new NetErrorInfo(NetError.Timeout, selfInitiated: false);
 				}
 			}
 			if (peer.GetState() != ENetPacketPeer.PeerState.Connected)
 			{
-				logger.Error($"Connection to {ip}:{port} failed!");
+				logger.Error($"Connection to {NetAddressHelper.FormatEndPoint(ip, port)} failed!");
 				return new NetErrorInfo(NetError.UnknownNetworkError, selfInitiated: false);
 			}
-			logger.Info($"Connected to {ip}:{port}");
+			logger.Info($"Connected to {NetAddressHelper.FormatEndPoint(ip, port)}");
 			bufferedPackets = new List<ENetServiceData>();
 			NetErrorInfo? result;
 			(result, num) = await SendAndWaitForNetIdAck(eNetClient, logger, peer, connection, netId, bufferedPackets, cancelToken);

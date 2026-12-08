@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.addons.mega_text;
 using SlayTheSpire2.LAN.Multiplayer.Components;
+using SlayTheSpire2.LAN.Multiplayer.Helpers;
 using SlayTheSpire2.LAN.Multiplayer.Services;
 
 namespace SlayTheSpire2.LAN.Multiplayer.Patchs.Screens;
@@ -62,8 +63,8 @@ internal class NJoinFriendScreenReadyPatch
 		}));
 		__instance.AddChildSafely(LanLobbyList.Create(__instance, (LanDiscoveryService.FoundGame game) =>
 		{
-			Log.Info($"Joining LAN game \"{game.HostName}\" at {game.Address}:{game.Port}");
-			addressLineEdit.Text = ((game.Port == 33771) ? game.Address : $"{game.Address}:{game.Port}");
+			Log.Info($"Joining LAN game \"{game.HostName}\" at {NetAddressHelper.FormatEndPoint(game.Address, game.Port)}");
+			addressLineEdit.Text = NetAddressHelper.FormatForAddressBox(game.Address, game.Port, 33771);
 			Join(game.Address, game.Port);
 		}));
 		MegaLabel megaLabel = (MegaLabel)__instance.GetNode("TitleLabel").Duplicate();
