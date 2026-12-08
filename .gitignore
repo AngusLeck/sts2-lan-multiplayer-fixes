@@ -1,2 +1,5 @@
 bin/
 obj/
+original-workshop-files/
+package/*.dll
+.DS_Store
